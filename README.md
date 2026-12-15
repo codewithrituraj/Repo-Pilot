@@ -45,6 +45,8 @@ Run these commands inside any project folder:
 | `repopilot report --json` | Export a JSON report |
 | `repopilot --help` | Show help |
 
+Pass `--dry-run` to preview changes without writing files, or `--yes` to `init`, `readme`, `gitignore`, or `fix` to skip the confirmation prompt.
+
 ## Examples
 
 ```bash
