@@ -1,13 +1,14 @@
 {
-  "name": "repoready",
+  "name": "repopilot-cli",
   "version": "0.1.0",
   "description": "Analyze any code repository and report its health, score, and recommended actions.",
   "type": "module",
   "bin": {
-    "repoready": "./bin/repoready.js"
+    "repopilot": "./bin/repopilot.js",
+    "repopilot-cli": "./bin/repopilot.js"
   },
   "scripts": {
-    "start": "node ./bin/repoready.js",
+    "start": "node ./bin/repopilot.js",
     "test": "vitest run"
   },
   "keywords": [
@@ -20,7 +21,7 @@
     "gitignore",
     "devtools"
   ],
-  "author": "RepoReady Contributors",
+  "author": "RepoPilot Contributors",
   "license": "MIT",
   "repository": {
     "type": "git",

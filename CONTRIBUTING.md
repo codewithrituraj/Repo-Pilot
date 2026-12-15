@@ -1,6 +1,6 @@
-# Contributing to RepoReady
+# Contributing to RepoPilot
 
-Thank you for your interest in contributing to RepoReady!
+Thank you for your interest in contributing to RepoPilot!
 
 ## Development Setup
 
@@ -15,12 +15,12 @@ To test the CLI globally while developing:
 
 ```bash
 npm link
-repoready check .
+repopilot check .
 ```
 
 ## Project Architecture
 
-RepoReady is organized into independent layers:
+RepoPilot is organized into independent layers:
 
 - `src/utils/scanner.js`: Walks the target directory with `fast-glob` and builds a `scanResult` object.
 - `src/analyzers/`: Independent analyzer modules. Analyzers take `scanResult` and return an array of issues. **Analyzers must never import each other.**

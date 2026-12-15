@@ -233,7 +233,7 @@ export function printTerminalReport(
     const totalKB = (scanResult.totalSize / 1024).toFixed(1);
     console.log(`  Total Size:  ${totalKB} KB`);
     console.log(
-      `  Config File: ${scanResult.configExists ? "repoready.config.json (loaded)" : "None (using defaults)"}`
+      `  Config File: ${scanResult.configExists ? "repopilot.config.json (loaded)" : "None (using defaults)"}`
     );
     if (scanResult.configError) {
       console.log(`  ${chalk.yellow(`Config Warning: ${scanResult.configError}`)}`);

@@ -24,7 +24,7 @@ afterEach(async () => {
 });
 
 describe("config support", () => {
-  it("plans default repoready.config.json and loads custom overrides", async () => {
+  it("plans default repopilot.config.json and loads custom overrides", async () => {
     const dir = await createTempDir();
     const plan = await planConfigInit(dir);
     expect(plan.exists).toBe(false);
@@ -34,7 +34,7 @@ describe("config support", () => {
     });
 
     await writeFile(
-      path.join(dir, "repoready.config.json"),
+      path.join(dir, "repopilot.config.json"),
       JSON.stringify({
         ignore: ["custom_ignored"],
         disabledChecks: ["git-not-initialized"],
@@ -59,7 +59,7 @@ describe("config support", () => {
     await writeFile(path.join(dir, "index.js"), "console.log(1);");
     await writeFile(path.join(dir, "medium.bin"), Buffer.alloc(1.2 * 1024 * 1024));
     await writeFile(
-      path.join(dir, "repoready.config.json"),
+      path.join(dir, "repopilot.config.json"),
       JSON.stringify({
         ignore: ["custom_ignored"],
         disabledChecks: ["git-not-initialized"],

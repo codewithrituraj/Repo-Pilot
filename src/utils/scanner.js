@@ -132,7 +132,7 @@ export async function scanRepository(targetPath = ".") {
     throw new ScanError(`Permission denied: no read access to ${rootPath}`, "EACCES");
   }
 
-  // Load optional repoready.config.json before scanning.
+  // Load optional repopilot.config.json before scanning.
   const { config, exists: configExists, error: configError } = await loadConfig(rootPath);
   const ignorePatterns = buildIgnorePatterns(config.ignore);
 

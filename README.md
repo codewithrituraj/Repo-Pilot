@@ -1,8 +1,8 @@
-# RepoReady
+# RepoPilot
 
 Make every code repository ready for development, collaboration and delivery.
 
-RepoReady is a command-line tool that analyzes a project and reports what is missing, misconfigured or risky. It gives a health score out of 100 and a list of recommended actions.
+RepoPilot is a command-line tool that analyzes a project and reports what is missing, misconfigured or risky. It gives a health score out of 100 and a list of recommended actions.
 
 ## Features
 
@@ -17,13 +17,13 @@ RepoReady is a command-line tool that analyzes a project and reports what is mis
 ## Installation
 
 ```bash
-npm install -g repoready
+npm install -g repopilot-cli
 ```
 
 To run it from a local clone during development:
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/codewithrituraj/Repo-Ready.git
 cd repoready
 npm install
 npm link
@@ -35,21 +35,21 @@ Run these commands inside any project folder:
 
 | Command | What it does |
 |---|---|
-| `repoready check` | Analyze the current project |
-| `repoready check ./folder` | Analyze another folder |
-| `repoready check --json` | Print the result as JSON |
-| `repoready init` | Create a repoready.config.json |
-| `repoready readme` | Generate a README.md |
-| `repoready gitignore` | Generate a .gitignore |
-| `repoready fix --dry-run` | Preview automatic fixes |
-| `repoready report --json` | Export a JSON report |
-| `repoready --help` | Show help |
+| `repopilot check` | Analyze the current project |
+| `repopilot check ./folder` | Analyze another folder |
+| `repopilot check --json` | Print the result as JSON |
+| `repopilot init` | Create a repopilot.config.json |
+| `repopilot readme` | Generate a README.md |
+| `repopilot gitignore` | Generate a .gitignore |
+| `repopilot fix --dry-run` | Preview automatic fixes |
+| `repopilot report --json` | Export a JSON report |
+| `repopilot --help` | Show help |
 
 ## Examples
 
 ```bash
 cd my-project
-repoready check
+repopilot check
 ```
 
 ```text
@@ -66,12 +66,12 @@ RECOMMENDED ACTIONS
 Save a JSON report:
 
 ```bash
-repoready report --json --out report.json
+repopilot report --json --out report.json
 ```
 
 ## Configuration
 
-Run `repoready init` to create a `repoready.config.json` where you can ignore paths, disable checks and override severities.
+Run `repopilot init` to create a `repopilot.config.json` where you can ignore paths, disable checks and override severities.
 
 ## Contributing
 

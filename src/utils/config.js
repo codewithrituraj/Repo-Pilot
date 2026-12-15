@@ -1,7 +1,7 @@
 import { access, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-export const CONFIG_FILENAME = "repoready.config.json";
+export const CONFIG_FILENAME = "repopilot.config.json";
 
 export const DEFAULT_CONFIG = {
   ignore: ["dist", "build", "coverage"],
@@ -47,7 +47,7 @@ function normalizeConfig(rawConfig) {
 }
 
 /**
- * Loads repoready.config.json from rootPath if it exists.
+ * Loads repopilot.config.json from rootPath if it exists.
  * Returns normalized config along with metadata and any parse error.
  * @param {string} rootPath
  * @returns {Promise<{ config: object, exists: boolean, configPath: string, error: string | null }>}
@@ -91,7 +91,7 @@ export async function loadConfig(rootPath) {
 }
 
 /**
- * Plans creating repoready.config.json in rootPath.
+ * Plans creating repopilot.config.json in rootPath.
  * @param {string} rootPath
  * @returns {Promise<{ exists: boolean, targetPath: string, content: string }>}
  */
@@ -111,7 +111,7 @@ export async function planConfigInit(rootPath) {
 }
 
 /**
- * Writes repoready.config.json to disk.
+ * Writes repopilot.config.json to disk.
  * @param {string} targetPath
  * @param {string} content
  */

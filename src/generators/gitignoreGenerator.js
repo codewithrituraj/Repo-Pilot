@@ -163,7 +163,7 @@ export async function planGitignoreUpdate(rootPath, projectType = "Unknown") {
   }
 
   const trimmedExisting = existingContent.replace(/\s+$/, "");
-  const mergedContent = `${trimmedExisting}\n\n# Added by RepoReady\n${additions.join("\n")}\n`;
+  const mergedContent = `${trimmedExisting}\n\n# Added by RepoPilot\n${additions.join("\n")}\n`;
 
   return {
     exists: true,

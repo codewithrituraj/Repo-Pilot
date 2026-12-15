@@ -314,7 +314,7 @@ async function handleFix(targetPath = ".", options = {}) {
 }
 
 /**
- * Runs the `init` command: creates a repoready.config.json file safely.
+ * Runs the `init` command: creates a repopilot.config.json file safely.
  * @param {string} [targetPath="."]
  * @param {{ dryRun?: boolean, yes?: boolean }} [options={}]
  */
@@ -323,7 +323,7 @@ async function handleInit(targetPath = ".", options = {}) {
     const rootPath = path.resolve(targetPath);
     const plan = await planConfigInit(rootPath);
 
-    printFilePreview("repoready.config.json", plan.content);
+    printFilePreview("repopilot.config.json", plan.content);
 
     if (options.dryRun) {
       console.log(chalk.yellow("Dry run: no files were modified."));
@@ -351,14 +351,14 @@ async function handleInit(targetPath = ".", options = {}) {
 }
 
 /**
- * Configures and runs the RepoReady CLI.
+ * Configures and runs the RepoPilot CLI.
  * @param {string[]} argv - Command-line arguments (typically process.argv).
  */
 export function runCli(argv = process.argv) {
   const program = new Command();
 
   program
-    .name("repoready")
+    .name("repopilot")
     .description(packageJson.description)
     .version(packageJson.version);
 
@@ -373,7 +373,7 @@ export function runCli(argv = process.argv) {
 
   program
     .command("init [path]")
-    .description("Create a repoready.config.json configuration file")
+    .description("Create a repopilot.config.json configuration file")
     .option("--dry-run", "Preview config without writing")
     .option("--yes", "Skip confirmation prompt")
     .action(async (targetPath, options) => {
