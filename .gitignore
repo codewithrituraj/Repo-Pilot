@@ -12,3 +12,10 @@ npm-debug.log*
 
 # Test coverage
 coverage/
+
+# Build outputs
+dist/
+build/
+
+# OS files
+.DS_Store

@@ -1,158 +1,82 @@
 # RepoReady
 
-An open-source Node.js CLI tool that analyzes any code repository and reports its health: what is missing, misconfigured, or risky — with a 0–100 health score and actionable recommendations.
+Make every code repository ready for development, collaboration and delivery.
 
-## Privacy & Local Execution
+RepoReady is a command-line tool that analyzes a project and reports what is missing, misconfigured or risky. It gives a health score out of 100 and a list of recommended actions.
 
-RepoReady runs **100% locally** on your machine. It makes zero network requests and never uploads, transmits, or shares any of your repository files, secrets, or metadata.
+## Features
+
+- Detects project type and frameworks (Node.js, Python, Java, Go and more)
+- Checks the README for essential sections
+- Checks git hygiene: missing .gitignore, tracked .env files, sensitive files, oversized files
+- Checks package.json configuration and missing scripts
+- Generates a README and a .gitignore with safe previews
+- Exports reports as JSON
+- Runs fully locally. Your code is never uploaded anywhere
 
 ## Installation
 
-Requires **Node.js 18+**.
-
 ```bash
-# Install globally from npm
 npm install -g repoready
-
-# Or run directly without installing
-npx repoready check
 ```
 
-For local development:
+To run it from a local clone during development:
 
 ```bash
-git clone https://github.com/codewithrituraj/Repo-Ready.git
+git clone <your-repo-url>
 cd repoready
 npm install
 npm link
 ```
 
-## Commands
+## Usage
 
-### `repoready check [path]`
+Run these commands inside any project folder:
 
-Scans a repository, detects project type/languages/frameworks, runs all analyzers, calculates a health score, and prints a **PROJECT HEALTH REPORT**.
+| Command | What it does |
+|---|---|
+| `repoready check` | Analyze the current project |
+| `repoready check ./folder` | Analyze another folder |
+| `repoready check --json` | Print the result as JSON |
+| `repoready init` | Create a repoready.config.json |
+| `repoready readme` | Generate a README.md |
+| `repoready gitignore` | Generate a .gitignore |
+| `repoready fix --dry-run` | Preview automatic fixes |
+| `repoready report --json` | Export a JSON report |
+| `repoready --help` | Show help |
 
-- Exits with code `1` if any `error`-level issue is found (useful in CI pipelines), and `0` otherwise.
+## Examples
 
 ```bash
+cd my-project
 repoready check
-repoready check ./my-project
-repoready check --verbose
-repoready check --json
 ```
 
-### `repoready report [path]`
+```text
+PROJECT HEALTH REPORT
+Overall score: 86/100
 
-Generates a repository health report with JSON export support.
+✓ README.md found
+! .gitignore is missing common ignore rules
+
+RECOMMENDED ACTIONS
+1. Add dist/ or build/ to .gitignore
+```
+
+Save a JSON report:
 
 ```bash
-repoready report
-repoready report --json
 repoready report --json --out report.json
 ```
 
-### `repoready gitignore [path]`
+## Configuration
 
-Detects the project type (`Node.js`, `Python`, `Java`, `Go`, `Static Website`) and generates a `.gitignore`. If a `.gitignore` already exists, it previews only the missing rules and merges them without duplicating existing entries.
-
-```bash
-repoready gitignore --dry-run
-repoready gitignore
-repoready gitignore --yes
-```
-
-### `repoready readme [path]`
-
-Generates a `README.md` tailored to your project metadata (`package.json`, folder name, detected frameworks, scripts, and license). Always previews first and asks before writing or overwriting.
-
-```bash
-repoready readme --dry-run
-repoready readme
-```
-
-### `repoready fix [path]`
-
-Lists auto-fixable missing essentials (`README.md`, `.gitignore`, `LICENSE`, `.env.example`), previews all generated files, and applies them after confirmation. When generating `.env.example` from `.env`, only variable keys are extracted — secret values are never copied.
-
-```bash
-repoready fix --dry-run
-repoready fix
-repoready fix --yes
-```
-
-### `repoready init [path]`
-
-Creates a `repoready.config.json` file in the target repository.
-
-```bash
-repoready init --dry-run
-repoready init
-```
-
-## Sample Output
-
-```text
-================================================
-             PROJECT HEALTH REPORT              
-================================================
-Path:        /path/to/my-project
-Project:     Node.js (24 files)
-Languages:   JavaScript
-Score:       86 / 100 (Good)  [0 error, 2 warning, 0 info]
-
-CHECKS
-────────────────────────────────────────────────
-  ✓ README         Present and well-structured
-  ✓ LICENSE        Present
-  ! .gitignore     Missing common ignore rules
-  ✓ Secrets        No exposed secrets detected
-  ✓ File Sizes     No oversized files
-  ! package.json   Incomplete metadata or scripts
-
-RECOMMENDED ACTIONS
-────────────────────────────────────────────────
-  1. ! [warning] .gitignore is missing common ignore rules
-     Consider ignoring: dist/ or build/.
-     Action: Add dist/ or build/ to your .gitignore file.
-  2. ! [warning] Incomplete package.json metadata
-     Missing recommended field(s) in package.json: author.
-     Action: Populate author in package.json.
-
-PROJECT STRUCTURE
-────────────────────────────────────────────────
-  ├── .gitignore
-  ├── LICENSE
-  ├── package.json
-  ├── README.md
-  └── src/
-      └── index.js
-```
-
-## Configuration (`repoready.config.json`)
-
-Place a `repoready.config.json` in your repository root (or run `repoready init`):
-
-```json
-{
-  "ignore": ["dist", "build", "coverage"],
-  "disabledChecks": ["package-missing-start-script"],
-  "severityOverrides": {
-    "readme-missing": "warning"
-  },
-  "maxFileSizeMB": 5
-}
-```
-
-- `ignore`: Extra folder or file names ignored by the scanner.
-- `disabledChecks`: Array of issue IDs to suppress.
-- `severityOverrides`: Map of issue ID to `"error"`, `"warning"`, or `"info"`.
-- `maxFileSizeMB`: Threshold for oversized file warnings (default: `5`).
+Run `repoready init` to create a `repoready.config.json` where you can ignore paths, disable checks and override severities.
 
 ## Contributing
 
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for instructions on running tests and adding new analyzers.
+Each analyzer lives in `src/analyzers/` and works independently. To add a check, create a new analyzer that returns a list of issues and register it in `src/analyzers/index.js`.
 
 ## License
 
-[MIT](LICENSE)
+MIT

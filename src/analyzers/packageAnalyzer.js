@@ -17,7 +17,7 @@ async function detectsEnvUsage(scanResult) {
   for (const file of codeFiles) {
     try {
       const content = await readFile(path.join(scanResult.rootPath, file), "utf8");
-      if (content.includes("process.env.")) {
+      if (/\bprocess\.env\.[A-Za-z_][A-Za-z0-9_]*/.test(content)) {
         return true;
       }
     } catch {
