@@ -1,0 +1,52 @@
+{
+  "name": "repoready",
+  "version": "0.1.0",
+  "description": "Analyze any code repository and report its health, score, and recommended actions.",
+  "type": "module",
+  "bin": {
+    "repoready": "./bin/repoready.js"
+  },
+  "scripts": {
+    "start": "node ./bin/repoready.js",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "cli",
+    "repository",
+    "health",
+    "audit",
+    "lint",
+    "readme",
+    "gitignore",
+    "devtools"
+  ],
+  "author": "RepoReady Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codewithrituraj/Repo-Ready.git"
+  },
+  "bugs": {
+    "url": "https://github.com/codewithrituraj/Repo-Ready/issues"
+  },
+  "homepage": "https://github.com/codewithrituraj/Repo-Ready#readme",
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "chalk": "^6.0.1",
+    "commander": "^15.1.0",
+    "fast-glob": "^3.3.3",
+    "ora": "^10.0.0"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
