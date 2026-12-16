@@ -12,14 +12,24 @@ RepoPilot is a command-line tool that analyzes a project and reports what is mis
 - Scans source files locally for hardcoded secrets (AWS, GitHub, OpenAI/Stripe, Google, Slack, JWTs, private keys) with masked previews
 - Checks package.json configuration and missing scripts
 - Breaks down health scores across 5 categories (`documentation`, `git`, `security`, `testing`, `configuration`) and highlights the weakest category
+- Automatically fixes safe repository issues (`license`, `gitignore`, `env-example`, `readme`, `test-script`) with previews and before/after scores
+- Installs a fast Git pre-commit hook (`repopilot hook install`) to block commits containing staged secrets or Git hygiene errors
 - Generates a README and a .gitignore with safe previews
 - Exports reports as JSON or prints a Markdown health badge (`--badge`)
 - Runs fully locally. Your code is never uploaded anywhere
 
 ## Installation
 
+Requires Node.js 20 or later.
+
 ```bash
 npm install -g repopilot-cli
+```
+
+To update an existing global installation:
+
+```bash
+npm update -g repopilot-cli
 ```
 
 To run it from a local clone during development:
@@ -48,6 +58,7 @@ Run these commands inside any project folder:
 | `repopilot init` | Create a repopilot.config.json |
 | `repopilot readme` | Generate a README.md |
 | `repopilot gitignore` | Generate a .gitignore |
+| `repopilot fix` | Interactively apply safe automatic fixes |
 | `repopilot fix --dry-run` | Preview automatic fixes |
 | `repopilot fix --only <fixId>` | Apply a single fix (`license`, `gitignore`, `env-example`, `readme`, `test-script`) |
 | `repopilot report --json` | Export a JSON report |
