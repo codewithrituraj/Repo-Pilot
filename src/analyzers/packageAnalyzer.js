@@ -38,6 +38,8 @@ export async function analyzePackage(scanResult) {
   if (!scanResult.keyFiles.license) {
     issues.push({
       id: "package-missing-license",
+      category: "documentation",
+      fixId: "license",
       severity: "warning",
       title: "Missing LICENSE file",
       message: "No LICENSE file was found at the repository root.",
@@ -50,6 +52,8 @@ export async function analyzePackage(scanResult) {
   if (hasEnv && !scanResult.keyFiles.envExample) {
     issues.push({
       id: "package-missing-env-example",
+      category: "configuration",
+      fixId: "env-example",
       severity: "warning",
       title: "Missing .env.example file",
       message: "Environment variables are used, but no .env.example template was found.",
@@ -74,6 +78,7 @@ export async function analyzePackage(scanResult) {
   if (missingFields.length > 0) {
     issues.push({
       id: "package-missing-fields",
+      category: "configuration",
       severity: "warning",
       title: "Incomplete package.json metadata",
       message: `Missing recommended field(s) in package.json: ${missingFields.join(", ")}.`,
@@ -87,6 +92,8 @@ export async function analyzePackage(scanResult) {
   if (!testScript || testScript.includes("no test specified")) {
     issues.push({
       id: "package-missing-test-script",
+      category: "testing",
+      fixId: "test-script",
       severity: "warning",
       title: 'Missing "test" script in package.json',
       message: "No working test script is configured in package.json.",
@@ -97,6 +104,7 @@ export async function analyzePackage(scanResult) {
   if (typeof scripts.start !== "string" || scripts.start.trim().length === 0) {
     issues.push({
       id: "package-missing-start-script",
+      category: "configuration",
       severity: "info",
       title: 'Missing "start" script in package.json',
       message: 'No "start" script is configured in package.json.',

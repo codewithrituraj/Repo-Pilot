@@ -7,7 +7,8 @@ export const DEFAULT_CONFIG = {
   ignore: ["dist", "build", "coverage"],
   disabledChecks: [],
   severityOverrides: {},
-  maxFileSizeMB: 5
+  maxFileSizeMB: 5,
+  "secret-scanner": true
 };
 
 /**
@@ -38,11 +39,17 @@ function normalizeConfig(rawConfig) {
       ? rawConfig.maxFileSizeMB
       : DEFAULT_CONFIG.maxFileSizeMB;
 
+  const secretScanner =
+    typeof rawConfig["secret-scanner"] === "boolean"
+      ? rawConfig["secret-scanner"]
+      : DEFAULT_CONFIG["secret-scanner"];
+
   return {
     ignore,
     disabledChecks,
     severityOverrides,
-    maxFileSizeMB
+    maxFileSizeMB,
+    "secret-scanner": secretScanner
   };
 }
 

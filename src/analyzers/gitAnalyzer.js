@@ -58,6 +58,7 @@ export async function analyzeGit(scanResult) {
   if (!scanResult.hasGitDir) {
     issues.push({
       id: "git-not-initialized",
+      category: "git",
       severity: "info",
       title: "Not a Git repository",
       message: "No .git directory was found in this folder.",
@@ -69,6 +70,8 @@ export async function analyzeGit(scanResult) {
   if (!scanResult.keyFiles.gitignore) {
     issues.push({
       id: "git-missing-gitignore",
+      category: "git",
+      fixId: "gitignore",
       severity: "warning",
       title: "Missing .gitignore file",
       message: "No .gitignore file was found at the repository root.",
@@ -88,6 +91,8 @@ export async function analyzeGit(scanResult) {
   if (scanResult.keyFiles.env && !envIgnored) {
     issues.push({
       id: "git-env-not-ignored",
+      category: "security",
+      fixId: "gitignore",
       severity: "error",
       title: ".env file is not ignored by Git",
       message: "A .env file exists in the repository and is not covered by .gitignore.",
@@ -107,6 +112,8 @@ export async function analyzeGit(scanResult) {
     if (missingIgnores.length > 0) {
       issues.push({
         id: "git-missing-ignore-rules",
+        category: "git",
+        fixId: "gitignore",
         severity: "warning",
         title: ".gitignore is missing common ignore rules",
         message: `Consider ignoring: ${missingIgnores.join(", ")}.`,
@@ -120,6 +127,7 @@ export async function analyzeGit(scanResult) {
   if (sensitiveFiles.length > 0) {
     issues.push({
       id: "git-sensitive-files",
+      category: "security",
       severity: "error",
       title: "Sensitive files detected",
       message: `Found potentially sensitive file(s): ${sensitiveFiles.join(", ")}.`,
@@ -137,6 +145,7 @@ export async function analyzeGit(scanResult) {
   if (largeFiles.length > 0) {
     issues.push({
       id: "git-large-files",
+      category: "git",
       severity: "warning",
       title: `Large files over ${maxFileSizeMB} MB detected`,
       message: `Found large file(s): ${largeFiles.join(", ")}.`,

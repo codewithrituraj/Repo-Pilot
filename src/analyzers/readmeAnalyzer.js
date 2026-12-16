@@ -79,6 +79,8 @@ export async function analyzeReadme(scanResult) {
   if (!scanResult.keyFiles.readme) {
     issues.push({
       id: "readme-missing",
+      category: "documentation",
+      fixId: "readme",
       severity: "error",
       title: "Missing README file",
       message: "No README file was found at the repository root.",
@@ -98,6 +100,7 @@ export async function analyzeReadme(scanResult) {
   } catch (err) {
     issues.push({
       id: "readme-unreadable",
+      category: "documentation",
       severity: "warning",
       title: "Could not read README",
       message: `Unable to read ${readmeFile}: ${err.message}`,
@@ -109,6 +112,7 @@ export async function analyzeReadme(scanResult) {
   if (content.trim().length < MIN_README_LENGTH) {
     issues.push({
       id: "readme-too-short",
+      category: "documentation",
       severity: "warning",
       title: "README is too short",
       message: `${readmeFile} has only ${content.trim().length} characters (recommended at least ${MIN_README_LENGTH}).`,
@@ -120,6 +124,7 @@ export async function analyzeReadme(scanResult) {
   if (missingSections.length > 0) {
     issues.push({
       id: "readme-missing-sections",
+      category: "documentation",
       severity: "warning",
       title: "README is missing recommended sections",
       message: `Missing sections in ${readmeFile}: ${missingSections.join(", ")}.`,

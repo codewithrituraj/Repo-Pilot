@@ -79,7 +79,11 @@ export async function planAutoFixes({ scanResult, projectInfo, issues }) {
   const fixes = [];
   const issueIds = new Set(issues.map((issue) => issue.id));
 
-  if (!scanResult.keyFiles.gitignore || issueIds.has("git-missing-ignore-rules")) {
+  if (
+    !scanResult.keyFiles.gitignore ||
+    issueIds.has("git-missing-ignore-rules") ||
+    issueIds.has("git-env-not-ignored")
+  ) {
     const gitignorePlan = await planGitignoreUpdate(scanResult.rootPath, projectInfo.type);
     if (gitignorePlan.hasChanges) {
       fixes.push({

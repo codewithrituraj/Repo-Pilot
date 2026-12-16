@@ -2,6 +2,7 @@ import { analyzeGit } from "./gitAnalyzer.js";
 import { analyzePackage } from "./packageAnalyzer.js";
 import { analyzeProject } from "./projectAnalyzer.js";
 import { analyzeReadme } from "./readmeAnalyzer.js";
+import { analyzeSecrets } from "./secretAnalyzer.js";
 
 /**
  * Registry of all active repository analyzers.
@@ -11,7 +12,8 @@ export const ANALYZERS = [
   { name: "project", run: analyzeProject },
   { name: "readme", run: analyzeReadme },
   { name: "git", run: analyzeGit },
-  { name: "package", run: analyzePackage }
+  { name: "package", run: analyzePackage },
+  { name: "secrets", run: analyzeSecrets }
 ];
 
 /**

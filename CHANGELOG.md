@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Git pre-commit hook support (`repopilot hook install`, `repopilot hook uninstall`, `repopilot hook status`) and `repopilot check --hook` mode for fast staged-file secret and git hygiene checks, preserving existing hooks with `# repopilot-start` / `# repopilot-end` markers and supporting `git commit --no-verify` bypass.
+- Category score breakdown across `documentation`, `git`, `security`, `testing`, and `configuration`, with per-category visual bars and weakest-category highlight (`Start with: <Category> (<score>)`) in terminal reports, category scores in JSON reports, and `repopilot check --badge` for generating a local Markdown score badge.
+- Dedicated `src/fixers/` modules (`licenseFixer`, `gitignoreFixer`, `envExampleFixer`, `readmeFixer`, `testScriptFixer`) linked via `fixId` on fixable analyzer issues, supporting `repopilot fix --only <fixId>`, `--dry-run`, `--yes`, safe non-overwriting writes, and before/after health scores.
+- Secret scanner analyzer (`src/analyzers/secretAnalyzer.js`) detecting hardcoded AWS, GitHub, OpenAI/Stripe, Google, Slack, JWT, private key blocks, and generic secret assignments with masked previews (`abcd****`), `repopilot-ignore` line suppression, placeholder filtering, and `"secret-scanner"` toggle in `repopilot.config.json`.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added

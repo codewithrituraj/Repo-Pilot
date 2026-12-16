@@ -44,3 +44,29 @@ export async function confirmAction(question, { yes = false } = {}) {
     rl.close();
   }
 }
+
+/**
+ * Prompts the user for a text value in an interactive terminal, returning
+ * defaultValue if empty or in non-interactive mode.
+ * @param {string} question
+ * @param {string} [defaultValue=""]
+ * @returns {Promise<string>}
+ */
+export async function askTextInput(question, defaultValue = "") {
+  if (!process.stdin.isTTY) {
+    return defaultValue;
+  }
+
+  const rl = createInterface({
+    input: process.stdin,
+    output: process.stdout
+  });
+
+  try {
+    const suffix = defaultValue ? ` (${defaultValue})` : "";
+    const answer = await rl.question(`${question}${suffix}: `);
+    return answer.trim() || defaultValue;
+  } finally {
+    rl.close();
+  }
+}

@@ -1,5 +1,6 @@
 import path from "node:path";
 import chalk from "chalk";
+import { SCORING_CONFIG } from "../utils/scoring.js";
 
 const SEVERITY_ORDER = {
   error: 0,
@@ -18,6 +19,29 @@ function colorScore(score, text) {
   if (score >= 70) return chalk.cyan.bold(text);
   if (score >= 50) return chalk.yellow.bold(text);
   return chalk.red.bold(text);
+}
+
+/**
+ * Colors a category bar/score using green (90+), yellow (70-89), red (<70).
+ * @param {number} score
+ * @param {string} text
+ * @returns {string}
+ */
+function colorCategoryScore(score, text) {
+  if (score >= 90) return chalk.green(text);
+  if (score >= 70) return chalk.yellow(text);
+  return chalk.red(text);
+}
+
+/**
+ * Builds a 10-segment visual bar like "████████░░" for a 0-100 score.
+ * @param {number} score
+ * @returns {string}
+ */
+export function buildCategoryBar(score) {
+  const clamped = Math.max(0, Math.min(100, score));
+  const filled = Math.round(clamped / 10);
+  return "█".repeat(filled) + "░".repeat(10 - filled);
 }
 
 /**
@@ -67,8 +91,22 @@ function buildCheckSummary(scanResult, issues) {
   }
 
   // 4. Secrets & .env security check
-  if (issueById.has("git-env-not-ignored") || issueById.has("git-sensitive-files")) {
-    checks.push({ status: "error", label: "Secrets", detail: "Exposed .env or sensitive files" });
+  if (
+    issueById.has("git-env-not-ignored") ||
+    issueById.has("git-sensitive-files") ||
+    issueById.has("secret-exposed")
+  ) {
+    checks.push({
+      status: "error",
+      label: "Secrets",
+      detail: "Exposed .env, sensitive files, or hardcoded secrets"
+    });
+  } else if (issueById.has("secret-generic-assignment")) {
+    checks.push({
+      status: "warning",
+      label: "Secrets",
+      detail: "Potential hardcoded password or token assignment"
+    });
   } else {
     checks.push({ status: "pass", label: "Secrets", detail: "No exposed secrets detected" });
   }
@@ -182,6 +220,24 @@ export function printTerminalReport(
       chalk.gray(`  [${counts.error} error, ${counts.warning} warning, ${counts.info} info]`)
   );
 
+  if (scoreResult.categories) {
+    console.log("");
+    console.log(chalk.bold("CATEGORY SCORES"));
+    console.log(chalk.gray("─".repeat(48)));
+    for (const { key, label: catLabel } of SCORING_CONFIG.categories) {
+      const cat = scoreResult.categories[key];
+      if (!cat) continue;
+      const bar = buildCategoryBar(cat.score);
+      const coloredBarAndScore = colorCategoryScore(cat.score, `${bar}  ${cat.score}`);
+      console.log(`  ${catLabel.padEnd(15)} ${coloredBarAndScore}`);
+    }
+    if (scoreResult.weakestCategory) {
+      const { label: weakLabel, score: weakScore } = scoreResult.weakestCategory;
+      console.log("");
+      console.log(`  ${chalk.bold("Start with:")} ${chalk.yellow(`${weakLabel} (${weakScore})`)}`);
+    }
+  }
+
   console.log("");
   console.log(chalk.bold("CHECKS"));
   console.log(chalk.gray("─".repeat(48)));
@@ -189,6 +245,39 @@ export function printTerminalReport(
     console.log(
       `  ${formatSymbol(check.status)} ${chalk.bold(check.label.padEnd(14))} ${chalk.gray(check.detail)}`
     );
+  }
+
+  console.log("");
+  console.log(chalk.bold("ISSUES BY CATEGORY"));
+  console.log(chalk.gray("─".repeat(48)));
+  if (issues.length === 0) {
+    console.log(chalk.green("  ✓ No issues found."));
+  } else {
+    const grouped = new Map();
+    for (const { key, label: catLabel } of SCORING_CONFIG.categories) {
+      grouped.set(key, { label: catLabel, items: [] });
+    }
+    grouped.set("other", { label: "Other", items: [] });
+
+    for (const issue of issues) {
+      const targetKey = grouped.has(issue.category) ? issue.category : "other";
+      grouped.get(targetKey).items.push(issue);
+    }
+
+    for (const { label: catLabel, items } of grouped.values()) {
+      if (items.length === 0) continue;
+      console.log(`  ${chalk.bold(catLabel)} (${items.length})`);
+      for (const issue of items) {
+        const symbol = formatSymbol(issue.severity);
+        const sevText =
+          issue.severity === "error"
+            ? chalk.red("[error]")
+            : issue.severity === "warning"
+              ? chalk.yellow("[warning]")
+              : chalk.cyan("[info]");
+        console.log(`    ${symbol} ${sevText} ${issue.title}`);
+      }
+    }
   }
 
   console.log("");

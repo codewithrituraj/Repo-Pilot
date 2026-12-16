@@ -145,4 +145,25 @@ describe("runAllAnalyzers registry", () => {
     expect(analyzerErrors).toEqual([{ analyzer: "broken", message: "boom" }]);
     expect(issues.some((i) => i.id === "readme-missing")).toBe(true);
   });
+
+  it("assigns a valid category to every issue emitted by all analyzers", async () => {
+    const dir = await createTempDir();
+    await writeFile(path.join(dir, "package.json"), JSON.stringify({ name: "demo" }));
+    await writeFile(path.join(dir, ".env"), "API_KEY=abc\n");
+    const scan = await scanRepository(dir);
+
+    const { issues } = await runAllAnalyzers(scan);
+    const validCategories = new Set([
+      "documentation",
+      "git",
+      "security",
+      "testing",
+      "configuration"
+    ]);
+
+    expect(issues.length).toBeGreaterThan(0);
+    for (const issue of issues) {
+      expect(validCategories.has(issue.category)).toBe(true);
+    }
+  });
 });

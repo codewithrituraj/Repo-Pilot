@@ -24,6 +24,7 @@ export function buildJsonReport({
     project: projectInfo,
     keyFiles: scanResult.keyFiles,
     score: scoreResult,
+    categories: scoreResult?.categories || {},
     issues,
     analyzerErrors
   };

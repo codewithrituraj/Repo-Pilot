@@ -278,6 +278,7 @@ export async function analyzeProject(scanResult) {
   if (scanResult.isEmpty) {
     issues.push({
       id: "project-empty",
+      category: "configuration",
       severity: "warning",
       title: "Empty repository folder",
       message: "No source or configuration files were found in this directory.",
@@ -289,6 +290,7 @@ export async function analyzeProject(scanResult) {
   if (scanResult.packageJsonError) {
     issues.push({
       id: "project-invalid-package-json",
+      category: "configuration",
       severity: "error",
       title: "Invalid package.json",
       message: scanResult.packageJsonError,
@@ -300,6 +302,7 @@ export async function analyzeProject(scanResult) {
   if (info.type === "Unknown") {
     issues.push({
       id: "project-unknown-type",
+      category: "configuration",
       severity: "info",
       title: "Unknown project type",
       message: "Could not automatically identify the project language or runtime.",
@@ -316,6 +319,7 @@ export async function analyzeProject(scanResult) {
     const extra = duplicateGroups.length > 3 ? ` (+${duplicateGroups.length - 3} more)` : "";
     issues.push({
       id: "project-duplicate-files",
+      category: "configuration",
       severity: "info",
       title: "Duplicate files detected",
       message: `Found ${duplicateGroups.length} duplicate file group(s): ${preview}${extra}.`,

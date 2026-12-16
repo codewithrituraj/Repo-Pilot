@@ -115,4 +115,22 @@ describe("fixGenerator", () => {
     expect(envExample).toContain("PORT=");
     expect(envExample).not.toContain("super_secret_value");
   });
+
+  it("updates existing .gitignore when .env is not ignored", async () => {
+    const dir = await createTempDir();
+    await writeFile(path.join(dir, "package.json"), JSON.stringify({ name: "env-fix" }));
+    await writeFile(path.join(dir, ".gitignore"), "node_modules/\ndist/\n");
+    await writeFile(path.join(dir, ".env"), "PORT=3000\n");
+
+    const scanResult = await scanRepository(dir);
+    const projectInfo = await detectProjectInfo(scanResult);
+    const { issues } = await runAllAnalyzers(scanResult);
+
+    const fixes = await planAutoFixes({ scanResult, projectInfo, issues });
+    expect(fixes.some((f) => f.action === "Update .gitignore")).toBe(true);
+
+    await applyAutoFixes(fixes);
+    const updatedGitignore = await readFile(path.join(dir, ".gitignore"), "utf8");
+    expect(updatedGitignore).toContain(".env");
+  });
 });
