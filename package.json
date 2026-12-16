@@ -1,6 +1,6 @@
 {
   "name": "repopilot-cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Analyze any code repository and report its health, score, and recommended actions.",
   "type": "module",
   "bin": {
