@@ -85,7 +85,7 @@ function detectLanguages(files) {
 function buildFolderSummary(files) {
   const summary = {};
   for (const file of files) {
-    const parts = file.split(path.sep);
+    const parts = file.split(/[/\\]/);
     const topLevel = parts.length > 1 ? parts[0] : "(root)";
     summary[topLevel] = (summary[topLevel] || 0) + 1;
   }
@@ -166,7 +166,7 @@ function detectProjectType(scanResult, languages) {
   const { files, keyFiles } = scanResult;
   const rootFilesLower = new Set(
     files
-      .filter((file) => !file.includes(path.sep))
+      .filter((file) => !file.includes("/") && !file.includes("\\"))
       .map((file) => file.toLowerCase())
   );
 

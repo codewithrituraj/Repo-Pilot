@@ -11,7 +11,7 @@ const MIN_README_LENGTH = 200;
 function findReadmeFile(files) {
   const candidates = new Set(["readme.md", "readme", "readme.txt", "readme.rst"]);
   for (const file of files) {
-    if (!file.includes(path.sep) && candidates.has(file.toLowerCase())) {
+    if (!file.includes("/") && !file.includes("\\") && candidates.has(file.toLowerCase())) {
       return file;
     }
   }

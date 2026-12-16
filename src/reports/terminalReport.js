@@ -145,7 +145,7 @@ export function buildDirectoryTree(files, maxDepth = 2) {
   const root = new Map();
 
   for (const file of files) {
-    const parts = file.split(path.sep);
+    const parts = file.split(/[/\\]/);
     let current = root;
     const limit = Math.min(parts.length, maxDepth);
 
