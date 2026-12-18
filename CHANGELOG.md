@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- `repopilot update` command (`--check`, `--yes`) to check the npm registry for a newer release and update `repopilot-cli` globally.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added

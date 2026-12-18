@@ -22,6 +22,7 @@ import {
 } from "./utils/gitHook.js";
 import { ScanError, scanRepository } from "./utils/scanner.js";
 import { calculateScore, formatScoreBadge } from "./utils/scoring.js";
+import { runSelfUpdate } from "./utils/updater.js";
 
 // Resolve package.json relative to this file so it works from any working directory.
 const __filename = fileURLToPath(import.meta.url);
@@ -496,6 +497,22 @@ async function handleHookStatus(targetPath = ".") {
 }
 
 /**
+ * Checks for updates on npm and updates repopilot-cli globally.
+ * @param {{ check?: boolean, yes?: boolean }} [options={}]
+ */
+async function handleUpdate(options = {}) {
+  try {
+    await runSelfUpdate({
+      currentVersion: packageJson.version,
+      checkOnly: Boolean(options.check),
+      yes: Boolean(options.yes)
+    });
+  } catch (err) {
+    handleCliError(err);
+  }
+}
+
+/**
  * Configures and runs the RepoPilot CLI.
  * @param {string[]} argv - Command-line arguments (typically process.argv).
  */
@@ -587,6 +604,15 @@ export function runCli(argv = process.argv) {
     .description("Show whether the RepoPilot pre-commit hook is installed")
     .action(async (targetPath) => {
       await handleHookStatus(targetPath);
+    });
+
+  program
+    .command("update")
+    .description("Check for updates and update repopilot-cli globally")
+    .option("--check", "Only check if a newer version is available without installing")
+    .option("--yes", "Install the update without confirmation prompt")
+    .action(async (options) => {
+      await handleUpdate(options);
     });
 
   return program.parseAsync(argv);

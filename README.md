@@ -29,6 +29,12 @@ npm install -g repopilot-cli
 To update an existing global installation:
 
 ```bash
+repopilot update
+```
+
+Or using npm directly:
+
+```bash
 npm update -g repopilot-cli
 ```
 
@@ -62,6 +68,8 @@ Run these commands inside any project folder:
 | `repopilot fix --dry-run` | Preview automatic fixes |
 | `repopilot fix --only <fixId>` | Apply a single fix (`license`, `gitignore`, `env-example`, `readme`, `test-script`) |
 | `repopilot report --json` | Export a JSON report |
+| `repopilot update` | Check for updates and update `repopilot-cli` globally |
+| `repopilot update --check` | Check if a newer version is available without installing |
 | `repopilot --help` | Show help |
 
 Pass `--dry-run` to preview changes without writing files, or `--yes` to `init`, `readme`, `gitignore`, or `fix` to skip the confirmation prompt.
